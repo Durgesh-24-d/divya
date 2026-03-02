@@ -1,0 +1,172 @@
+from flask import Flask, request, jsonify, render_template_string, redirect, url_for, session
+from datetime import datetime
+
+app = Flask(__name__)
+app.secret_key = "supersecretkey"   # required for sessions
+
+# Dummy teacher and student data
+teacher = {
+    "name": "Dr. Kumar",
+    "department": "ECE",
+    "email": "kumar@college.edu",
+    "teacher_id": "T001",
+    "phone": "9876543210",
+    "last_login": datetime.now(),
+    "created_at": datetime(2023, 5, 10)
+}
+
+attendance = [
+    {"id": 101, "name": "Aarav", "status": "Present", "color": "green"},
+    {"id": 102, "name": "Kavya", "status": "OD", "color": "orange"},
+    {"id": 103, "name": "Ravi", "status": "Absent", "color": "red"},
+]
+
+od_requests = [
+    {"id": 102, "name": "Kavya", "reason": "Sports Event"}
+]
+
+low_attendance = [
+    {"id": 103, "name": "Ravi", "percent": 60},
+    {"id": 110, "name": "Meena", "percent": 68}
+]
+
+# ---------------- Routes ---------------- #
+
+@app.route("/")
+def dashboard():
+    return render_template_string(TEMPLATE,
+        teacher=teacher,
+        attendance=attendance,
+        od_requests=od_requests,
+        low_attendance=low_attendance
+    )
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("dashboard"))
+
+@app.route("/api/od-request", methods=["POST"])
+def handle_od_request():
+    data = request.get_json()
+    action = data.get("action")
+    student_id = data.get("studentId")
+
+    global od_requests
+    od_requests = [od for od in od_requests if od["id"] != student_id]
+
+    return jsonify(success=True)
+
+# ---------------- HTML Template ---------------- #
+
+TEMPLATE = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - {{ teacher.name }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f6f9; }
+    .top-bar { background:#007bff; color:white; padding:10px 20px; display:flex; justify-content:space-between; }
+    .dashboard { display:grid; grid-template-columns: repeat(2, 1fr); gap:20px; padding:20px; }
+    .card { background:white; padding:20px; border-radius:10px; text-align:center; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.1); font-size:20px; }
+    .details { display:none; padding:20px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+    .back-btn { margin-top:15px; display:inline-block; padding:8px 12px; background:#007bff; color:white; border-radius:5px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>👩‍🏫 {{ teacher.name }} ({{ teacher.department }})</div>
+    <a href="{{ url_for('logout') }}" style="color:white;text-decoration:none;">Logout</a>
+  </div>
+
+  <div class="dashboard">
+    <div class="card" onclick="showDetails('summary')">📌 Summary</div>
+    <div class="card" onclick="showDetails('attendance')">📝 Attendance</div>
+    <div class="card" onclick="showDetails('od')">📄 OD Requests</div>
+    <div class="card" onclick="showDetails('alerts')">⚠ Alerts</div>
+  </div>
+
+  <!-- Summary -->
+  <div id="summary" class="details">
+    <h2>📌 Teacher Summary</h2>
+    <p><b>Name:</b> {{ teacher.name }}</p>
+    <p><b>Email:</b> {{ teacher.email }}</p>
+    <p><b>ID:</b> {{ teacher.teacher_id }}</p>
+    <p><b>Phone:</b> {{ teacher.phone }}</p>
+    <p><b>Last Login:</b> {{ teacher.last_login.strftime('%Y-%m-%d %H:%M') }}</p>
+    <p><b>Created:</b> {{ teacher.created_at.strftime('%Y-%m-%d') }}</p>
+    <div class="back-btn" onclick="goBack()">⬅ Back</div>
+  </div>
+
+  <!-- Attendance -->
+  <div id="attendance" class="details">
+    <h2>📝 Attendance</h2>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Status</th></tr>
+      {% for s in attendance %}
+        <tr><td>{{ s.id }}</td><td>{{ s.name }}</td><td style="color:{{ s.color }}">{{ s.status }}</td></tr>
+      {% endfor %}
+    </table>
+    <div class="back-btn" onclick="goBack()">⬅ Back</div>
+  </div>
+
+  <!-- OD Requests -->
+  <div id="od" class="details">
+    <h2>📄 OD Requests</h2>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Reason</th><th>Action</th></tr>
+      {% for od in od_requests %}
+        <tr>
+          <td>{{ od.id }}</td><td>{{ od.name }}</td><td>{{ od.reason }}</td>
+          <td>
+            <button onclick="handleOD('approve', {{ od.id }})">✅ Approve</button>
+            <button onclick="handleOD('reject', {{ od.id }})">❌ Reject</button>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+    <div class="back-btn" onclick="goBack()">⬅ Back</div>
+  </div>
+
+  <!-- Alerts -->
+  <div id="alerts" class="details">
+    <h2>⚠ Low Attendance</h2>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>%</th></tr>
+      {% for a in low_attendance %}
+        <tr><td>{{ a.id }}</td><td>{{ a.name }}</td><td style="color:red">{{ a.percent }}%</td></tr>
+      {% endfor %}
+    </table>
+    <div class="back-btn" onclick="goBack()">⬅ Back</div>
+  </div>
+
+  <script>
+    function showDetails(id) {
+      document.querySelector('.dashboard').style.display = 'none';
+      document.querySelectorAll('.details').forEach(d => d.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+    function goBack() {
+      document.querySelector('.dashboard').style.display = 'grid';
+      document.querySelectorAll('.details').forEach(d => d.style.display = 'none');
+    }
+    function handleOD(action, studentId) {
+      fetch('/api/od-request', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:action, studentId:studentId})
+      })
+      .then(r=>r.json())
+      .then(data=>{ if(data.success){ location.reload(); } });
+    }
+  </script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    app.run(debug=True)

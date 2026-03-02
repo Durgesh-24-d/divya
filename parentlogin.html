@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Novament — Parent Login</title>
+  <style>
+    :root {
+      --primary: #7c09f6;
+      --secondary: #dfe929b6;
+      --light-bg: #f5f8ff;
+      --card-bg: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-light: #666;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .container {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 40px;
+      width: min(420px, 95%);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      color: var(--text-light);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form input {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 6px rgba(5, 10, 21, 0.4);
+    }
+
+    .login-btn {
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .back-link {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .back-link a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover { text-decoration: underline; }
+
+    .foot {
+      margin-top: 25px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="brand">PARENT LOGIN</h1>
+    <p class="tagline">Stay connected with your child’s progress</p>
+
+    <form class="form">
+      <input type="text" placeholder="Enter Username" required />
+      <input type="password" placeholder="Enter Password" required />
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="back-link">
+      <a href="1st page.html">← Back to Home</a>
+    </div>
+
+    <div class="foot">© 2025 Novament • Smart Education Platform</div>
+  </div>
+</body>
+</html>

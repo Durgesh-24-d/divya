@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novament - Teacher Signup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #6794ff; /* Light background */
+      color: #000;
+      overflow-y: auto;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.8); /* Light translucent container */
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+      width: 500px;
+      max-width: 95%;
+      margin: 40px auto;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    /* 🔥 Title Effect (Same as Previous Page) */
+    .brand {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00d4ff, #6a11cb, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 4s linear infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 6px rgba(0,212,255,0.3), 0 0 12px rgba(106,17,203,0.2); }
+      to { text-shadow: 0 0 15px rgba(0,212,255,0.6), 0 0 30px rgba(106,17,203,0.4); }
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #4facfe;
+      border-left: 4px solid #4facfe;
+      padding-left: 8px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #333;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      color: #333;
+      outline: none;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      background: #fff;
+      box-shadow: 0 0 8px #00d4ff;
+      border-color: #00d4ff;
+    }
+
+    .btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00f2fe;
+    }
+
+    .dynamic-fields {
+      margin-top: 15px;
+      text-align: left;
+      border-top: 1px dashed #00d4ff;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="brand">NOVAMENT</h1>
+
+    <form id="teacherForm">
+      <h2>Teacher Details</h2>
+      
+      <label>Faculty Name</label>
+      <input type="text" name="facultyName" placeholder="Enter faculty name" required>
+
+      <label>Faculty ID</label>
+      <input type="text" name="facultyId" placeholder="Enter faculty ID" required>
+
+      <label>College Name</label>
+      <input type="text" name="collegeName" placeholder="Enter college name" required>
+
+      <label>Degree</label>
+      <select name="degree" required>
+        <option value="">-- Select Degree --</option>
+        <option value="BSc">B.Sc</option>
+        <option value="BA">B.A</option>
+        <option value="BCom">B.Com</option>
+        <option value="BE">B.E</option>
+        <option value="BTech">B.Tech</option>
+        <option value="MBA">MBA</option>
+        <option value="MSc">M.Sc</option>
+        <option value="PhD">Ph.D</option>
+      </select>
+
+      <label>Advisor of Department</label>
+      <input type="text" name="advisorDept" placeholder="Enter department name" required>
+
+      <label>Handling Year</label>
+      <input type="text" name="year" placeholder="Eg: 1st Year, 2nd Year" required>
+
+      <label>Handling Section</label>
+      <input type="text" name="section" placeholder="Eg: A, B, C" required>
+
+      <label>No. of Subjects Handling</label>
+      <input type="number" id="subjectCount" placeholder="Enter number of subjects" min="1" required>
+
+      <div id="subjectDetails" class="dynamic-fields"></div>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create password" required>
+
+      <button class="btn" type="submit">Signup</button>
+      <br><br>
+      
+      <div class="login-link">
+        Already have an account? <a href="1st page.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const subjectCountInput = document.getElementById("subjectCount");
+    const subjectDetailsContainer = document.getElementById("subjectDetails");
+    const teacherForm = document.getElementById("teacherForm");
+
+    subjectCountInput.addEventListener("input", function () {
+      const count = parseInt(this.value) || 0;
+      subjectDetailsContainer.innerHTML = "";
+
+      for (let i = 1; i <= count; i++) {
+        const group = document.createElement("div");
+        group.innerHTML = `
+          <h2>Subject ${i} Details</h2>
+          <label>Subject ${i} Name</label>
+          <input type="text" name="subject${i}" placeholder="Enter subject ${i} name" required>
+          
+          <label>Department</label>
+          <input type="text" name="subject${i}Dept" placeholder="Enter department" required>
+
+          <label>Year</label>
+          <input type="text" name="subject${i}Year" placeholder="Enter year (Eg: 1st Year)" required>
+
+          <label>Section</label>
+          <input type="text" name="subject${i}Section" placeholder="Enter section (Eg: A, B)" required>
+        `;
+        subjectDetailsContainer.appendChild(group);
+      }
+    });
+
+    teacherForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(teacherForm);
+      const payload = Object.fromEntries(fd.entries());
+
+      const subjects = [];
+      const count = parseInt(document.getElementById('subjectCount').value) || 0;
+      for (let i = 1; i <= count; i++) {
+        const name = payload[`subject${i}`];
+        const dept = payload[`subject${i}Dept`];
+        const year = payload[`subject${i}Year`];
+        const section = payload[`subject${i}Section`];
+        if (name && dept && year && section) {
+          subjects.push({ name, department: dept, year, section });
+        }
+        delete payload[`subject${i}`];
+        delete payload[`subject${i}Dept`];
+        delete payload[`subject${i}Year`];
+        delete payload[`subject${i}Section`];
+      }
+      payload.subjects = subjects;
+
+      try {
+        const res = await fetch('http://127.0.0.1:3000/api/teacher/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Signup failed');
+          return;
+        }
+        alert('Teacher signup successful! You can now login.');
+        window.location.href = 'tcrlogin.html';
+      } catch (err) {
+        alert('Network error. Make sure the backend is running.');
+      }
+    });
+  </script>
+</body>
+</html>

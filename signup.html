@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novament - Student Signup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: #0c0f14;
+      overflow-y: auto;
+    }
+
+    /* Background video */
+    .bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+      width: 480px;
+      max-width: 95%;
+      margin: 40px auto;
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    /* NOVAMENT heading effect */
+    .brand {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00d4ff, #6a11cb, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 5s linear infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 8px rgba(0,212,255,0.6), 0 0 16px rgba(106,17,203,0.4); }
+      to { text-shadow: 0 0 20px rgba(0,212,255,0.9), 0 0 40px rgba(106,17,203,0.7); }
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #00f2fe;
+      border-left: 4px solid #4facfe;
+      padding-left: 8px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #eee;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #00f2fe;
+      outline: none;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 8px #00f2fe;
+    }
+
+    .btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00f2fe;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .login-link a {
+      color: #00f2fe;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <video autoplay muted loop class="bg-video">
+    <source src="vecteezy_neon-frame-motion-infinite-seamless-background_49097691.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+
+  <div class="container">
+    <h1 class="brand">NOVAMENT</h1>
+
+    <form>
+      <h2>Student Details</h2>
+      <label>Student Name</label>
+      <input type="text" placeholder="Enter student name" required>
+      
+      <label>Roll Number</label>
+      <input type="text" placeholder="Enter roll number" required>
+      
+      <label>Date of Birth</label>
+      <input type="date" required>
+      
+      <label>Degree</label>
+      <select id="degree" required>
+        <option value="">-- Select Degree --</option>
+        <option value="BSc">B.Sc</option>
+        <option value="BA">B.A</option>
+        <option value="BCom">B.Com</option>
+        <option value="BE">B.E</option>
+        <option value="BTech">B.Tech</option>
+        <option value="MBA">MBA</option>
+      </select>
+      
+      <label>Department</label>
+      <select id="department" required>
+        <option value="">-- Select Department --</option>
+      </select>
+      
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="Enter mobile number" required>
+      
+      <label>Mobile IP Address</label>
+      <input type="text" placeholder="Enter IP address" required>
+      
+      <label>Email ID</label>
+      <input type="email" placeholder="Enter email" required>
+
+      <h2>Father Details</h2>
+      <label>Father's Name</label>
+      <input type="text" placeholder="Enter father's name" required>
+      
+      <label>Father's Mobile Number</label>
+      <input type="tel" placeholder="Enter father's mobile number" required>
+      
+      <label>Father's Email ID</label>
+      <input type="email" placeholder="Enter father's email" required>
+
+      <h2>Mother Details</h2>
+      <label>Mother's Name</label>
+      <input type="text" placeholder="Enter mother's name" required>
+      
+      <label>Mother's Mobile Number</label>
+      <input type="tel" placeholder="Enter mother's mobile number" required>
+      
+      <label>Mother's Email ID</label>
+      <input type="email" placeholder="Enter mother's email" required>
+
+      <button class="btn">Signup</button>
+      <div class="login-link">
+        Already have an account? <a href="1st page.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const degreeSelect = document.getElementById("degree");
+    const deptSelect = document.getElementById("department");
+
+    const departments = {
+      "BSc": ["Computer Science", "Mathematics", "Physics", "Chemistry"],
+      "BA": ["English", "Economics", "History", "Political Science"],
+      "BCom": ["Accounting", "Finance", "Marketing"],
+      "BE": ["Computer Science Engineering", "Mechanical Engineering", "Civil Engineering", "Electronics and Communication Engineering","Electrical and Electronic Engineering"],
+      "BTech": ["Computer Science Engineering", "Artificial Intelligence and Data Science", "Artificial Intelligence and Machine Learning","Information Technology"],
+      "MBA": ["HR", "Finance", "Marketing", "Operations"]
+    };
+
+    degreeSelect.addEventListener("change", function() {
+      const selectedDegree = this.value;
+      deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+      if (departments[selectedDegree]) {
+        departments[selectedDegree].forEach(dep => {
+          const option = document.createElement("option");
+          option.value = dep;
+          option.textContent = dep;
+          deptSelect.appendChild(option);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novament - Student Signup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: #0c0f14;
+      overflow-y: auto;
+    }
+
+    /* Background video */
+    .bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.55); /* semi-transparent glass effect */
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+      width: 480px;
+      max-width: 95%;
+      margin: 40px auto;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2.2rem;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #00f2fe;
+      border-left: 4px solid #4facfe;
+      padding-left: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #eee;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #00f2fe;
+      outline: none;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 8px #00f2fe;
+    }
+
+    .btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00f2fe;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .login-link a {
+      color: #00f2fe;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video 
+  <video autoplay muted loop class="bg-video">
+    <source src="vecteezy_neon-frame-motion-infinite-seamless-background_49097691.mp4" type="video/mp4">
+    <img src="fallback.jpg" alt="Background" />
+  </video>
+
+  <div class="container">
+    <h1>Novament</h1>
+
+    <form>
+      <h2>Student Details</h2>
+      <label>Student Name</label>
+      <input type="text" placeholder="Enter student name" required>
+      
+      <label>Roll Number</label>
+      <input type="text" placeholder="Enter roll number" required>
+      
+      <label>Date of Birth</label>
+      <input type="date" required>
+      
+      <label>Degree</label>
+      <select id="degree" required>
+        <option value="">-- Select Degree --</option>
+        <option value="BSc">B.Sc</option>
+        <option value="BA">B.A</option>
+        <option value="BCom">B.Com</option>
+        <option value="BE">B.E</option>
+        <option value="BTech">B.Tech</option>
+        <option value="MBA">MBA</option>
+      </select>
+      
+      <label>Department</label>
+      <select id="department" required>
+        <option value="">-- Select Department --</option>
+      </select>
+      
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="Enter mobile number" required>
+      
+      <label>Mobile IP Address</label>
+      <input type="text" placeholder="Enter IP address" required>
+      
+      <label>Email ID</label>
+      <input type="email" placeholder="Enter email" required>
+
+      <h2>Parent Details</h2>
+      <label>Father's Name</label>
+      <input type="text" placeholder="Enter father's name" required>
+      
+      <label>Father's Mobile Number</label>
+      <input type="tel" placeholder="Enter father's mobile number" required>
+      
+      <label>Father's Email ID</label>
+      <input type="email" placeholder="Enter father's email" required>
+
+      <h2>Mother Details</h2>
+      <label>Mother's Name</label>
+      <input type="text" placeholder="Enter mother's name" required>
+      
+      <label>Mother's Mobile Number</label>
+      <input type="tel" placeholder="Enter mother's mobile number" required>
+      
+      <label>Mother's Email ID</label>
+      <input type="email" placeholder="Enter mother's email" required>
+
+      <button class="btn">Signup</button>
+      <div class="login-link">
+        Already have an account? <a href="#">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const degreeSelect = document.getElementById("degree");
+    const deptSelect = document.getElementById("department");
+
+    const departments = {
+      "BSc": ["Computer Science", "Mathematics", "Physics", "Chemistry"],
+      "BA": ["English", "Economics", "History", "Political Science"],
+      "BCom": ["Accounting", "Finance", "Marketing"],
+      "BE": ["Computer Science Engineering", "Mechanical Engineering", "Civil Engineering", "Electronics and Communication Engineering","Electrical and Electronic Engineering"],
+      "BTech": ["Computer Science Engineering", "Artificial Intelligence and Data Science", "Artificial Intelligence and Machine Learning","Information Technology"],
+      "MBA": ["HR", "Finance", "Marketing", "Operations"]
+    };
+
+    degreeSelect.addEventListener("change", function() {
+      const selectedDegree = this.value;
+      deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+      if (departments[selectedDegree]) {
+        departments[selectedDegree].forEach(dep => {
+          const option = document.createElement("option");
+          option.value = dep;
+          option.textContent = dep;
+          deptSelect.appendChild(option);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

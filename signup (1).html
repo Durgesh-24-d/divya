@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novament — Student Signup</title>
+  <style>
+    :root {
+      --primary: #00d4ff;
+      --secondary: #6a11cb;
+      --text-dark: #222;
+      --container-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #6794ff; /* Light clean background */
+      color: var(--text-dark);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 30px 10px;
+    }
+
+    .container {
+      background: var(--container-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-radius: 28px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      width: 500px;
+      max-width: 95%;
+      padding: 40px;
+      animation: fadeIn 1.4s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🌈 Title gradient effect like login page */
+    .brand {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 4s linear infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes shine { to { background-position: 200% center; } }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 6px rgba(0,212,255,0.3), 0 0 12px rgba(106,17,203,0.2); }
+      to { text-shadow: 0 0 15px rgba(0,212,255,0.6), 0 0 30px rgba(106,17,203,0.4); }
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: var(--secondary);
+      border-left: 4px solid var(--primary);
+      padding-left: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-dark);
+      outline: none;
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(0,212,255,0.3);
+      background: #fff;
+    }
+
+    .btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .login-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="brand">NOVAMENT</h1>
+
+    <form id="studentForm">
+      <h2>Student Details</h2>
+      <label>Student Name</label>
+      <input type="text" name="studentName" placeholder="Enter student name" required>
+      
+      <label>Roll Number</label>
+      <input type="text" name="rollNumber" placeholder="Enter roll number" required>
+      
+      <label>Date of Birth</label>
+      <input type="date" name="dateOfBirth" required>
+      
+      <label>College Name</label>
+      <input type="text" name="collegeName" placeholder="Enter college name" required>
+      
+      <label>Degree</label>
+      <select id="degree" name="degree" required>
+        <option value="">-- Select Degree --</option>
+        <option value="BSc">B.Sc</option>
+        <option value="BA">B.A</option>
+        <option value="BCom">B.Com</option>
+        <option value="BE">B.E</option>
+        <option value="BTech">B.Tech</option>
+        <option value="MBA">MBA</option>
+      </select>
+      
+      <label>Department</label>
+      <select id="department" name="department" required>
+        <option value="">-- Select Department --</option>
+      </select>
+      
+      <label>Year</label>
+      <select id="year" name="year" required>
+        <option value="">-- Select Year --</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      
+      <label>Mobile Number</label>
+      <input type="tel" name="mobileNumber" placeholder="Enter mobile number" required>
+      
+      <label>Mobile IP Address</label>
+      <input type="text" name="mobileIpAddress" placeholder="Enter IP address" required>
+      
+      <label>Email ID</label>
+      <input type="email" name="email" placeholder="Enter email" required>
+
+      <h2>Father Details</h2>
+      <label>Father's Name</label>
+      <input type="text" name="fatherName" placeholder="Enter father's name" required>
+      
+      <label>Father's Mobile Number</label>
+      <input type="tel" name="fatherMobile" placeholder="Enter father's mobile number" required>
+      
+      <label>Father's Email ID</label>
+      <input type="email" name="fatherEmail" placeholder="Enter father's email" required>
+
+      <h2>Mother Details</h2>
+      <label>Mother's Name</label>
+      <input type="text" name="motherName" placeholder="Enter mother's name" required>
+      
+      <label>Mother's Mobile Number</label>
+      <input type="tel" name="motherMobile" placeholder="Enter mother's mobile number" required>
+      
+      <label>Mother's Email ID</label>
+      <input type="email" name="motherEmail" placeholder="Enter mother's email" required>
+
+      <h2>Account Security</h2>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create a password" required>
+
+      <button class="btn">Signup</button>
+      <div class="login-link">
+        Already have an account? <a href="1st page.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const degreeSelect = document.getElementById("degree");
+    const deptSelect = document.getElementById("department");
+    const studentForm = document.getElementById("studentForm");
+
+    const departments = {
+      "BSc": ["Computer Science", "Mathematics", "Physics", "Chemistry"],
+      "BA": ["English", "Economics", "History", "Political Science"],
+      "BCom": ["Accounting", "Finance", "Marketing"],
+      "BE": ["Computer Science Engineering", "Mechanical Engineering", "Civil Engineering", "Electronics and Communication Engineering","Electrical and Electronic Engineering"],
+      "BTech": ["Computer Science Engineering", "Artificial Intelligence and Data Science", "Artificial Intelligence and Machine Learning","Information Technology"],
+      "MBA": ["HR", "Finance", "Marketing", "Operations"]
+    };
+
+    degreeSelect.addEventListener("change", function() {
+      const selectedDegree = this.value;
+      deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+      if (departments[selectedDegree]) {
+        departments[selectedDegree].forEach(dep => {
+          const option = document.createElement("option");
+          option.value = dep;
+          option.textContent = dep;
+          deptSelect.appendChild(option);
+        });
+      }
+    });
+
+    studentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(studentForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('http://127.0.0.1:3000/api/student/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Signup failed');
+          return;
+        }
+        alert('Signup successful! You can now login.');
+        window.location.href = 'stdlogin.html';
+      } catch (err) {
+        alert('Network error. Make sure the backend is running.');
+      }
+    });
+  </script>
+</body>
+</html>

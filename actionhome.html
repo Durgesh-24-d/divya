@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novament — Student Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: #111;
+    }
+
+    /* === BACKGROUND VIDEO === */
+    .video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.5);
+    }
+
+    /* === HEADER WITH MENU & USER === */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.6);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    /* Left menu bar */
+    .menu-bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .menu-item {
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      background: rgba(0,212,255,0.2);
+    }
+
+    /* Brand */
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00d4ff, #6a11cb, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% auto;
+      animation: shine 6s linear infinite;
+      letter-spacing: 2px;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* User account bar */
+    .user-bar {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
+    .user-bar:hover {
+      background: rgba(0,212,255,0.2);
+    }
+
+    .user-bar span {
+      font-weight: 600;
+    }
+
+    /* Dropdown menu */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: rgba(0,0,0,0.8);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,212,255,0.3);
+      min-width: 180px;
+      z-index: 15;
+    }
+    .dropdown a {
+      display: block;
+      padding: 10px 15px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .dropdown a:hover {
+      background: rgba(0,212,255,0.2);
+    }
+
+    /* === DASHBOARD === */
+    .dashboard {
+      max-width: 1000px;
+      margin: 120px auto 40px auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      padding: 20px;
+    }
+
+    /* === NEW CARD EFFECT === */
+    .card {
+      aspect-ratio: 1 / 1;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.5s ease, box-shadow 0.5s ease, border 0.3s ease;
+      animation: fadeIn 0.9s ease forwards, float 6s ease-in-out infinite;
+      opacity: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Inner glow effect */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(0, 212, 255, 0.3), transparent 60%);
+      z-index: -1;
+      transform: scale(0.8);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    /* Hover: 3D lift + glow + shadow animation */
+    .card:hover {
+      transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.5), 0 0 60px rgba(0, 212, 255, 0.2);
+    }
+
+    .card:hover::after {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    @keyframes fadeIn {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* === ATTENDANCE METER === */
+    .meter-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin-top: 10px;
+    }
+    .user-bar {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-radius: 70%;
+  background: rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.user-bar:hover {
+  background: rgba(0,212,255,0.2);
+}
+
+.user-bar img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 70%;
+}
+    .meter-circle {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(#00d4ff 0deg, rgba(255,255,255,0.1) 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .meter-circle::before {
+      content: "";
+      position: absolute;
+      width: 85px;
+      height: 85px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 50%;
+    }
+    .meter-value {
+      font-size: 1.3rem;
+      font-weight: bold;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px #00d4ff; }
+      50% { transform: scale(1.05); box-shadow: 0 0 20px #00d4ff; }
+    }
+    
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .dashboard { grid-template-columns: 1fr; margin-top: 180px; }
+      header { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop class="video-bg">
+    <source src="vecteezy_neon-frame-motion-infinite-seamless-background_49097691.mp4" type="video/mp4">
+  </video>
+
+  <header>
+    <div class="menu-bar">
+      <div class="brand" >Novament</div>
+      <div class="menu-item">Home</div>
+      <div class="menu-item">Dashboard</div>
+      <div class="menu-item">Subjects</div>
+      <div class="menu-item">Reports</div>
+
+    </div>
+
+    <div class="user-bar" id="userBar">
+  <!-- User icon button -->
+  <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User Icon" style="width:36px; height:36px; border-radius:50%;">
+  <div class="dropdown" id="userDropdown">
+    <a href="#">My Progress</a>
+    <a href="#">My Dashboards</a>
+    <a href="#">My Reward Streak</a>
+  </div>
+</div>
+  </header>
+
+  <div class="dashboard">
+    <div class="card">
+      <h3>Live Attendance</h3>
+      <div class="meter-container">
+        <div class="meter-circle" id="attendanceMeter">
+          <span class="meter-value" id="meterValue">0%</span>
+        </div>
+        <br>
+      </div>
+      <p>Track your attendance in real-time.</p>
+    </div>
+    <div class="card">
+  <h3>Mark Attendance</h3>
+
+  <!-- Attendance Image -->
+  <img src="attlogo.webp" 
+     alt="Mark Attendance Icon" 
+     style="width:150px; margin:30px auto; display:block; border-radius:10px;">
+
+  <p>Tap to scan QR code or enable GPS to mark your presence.</p>
+</div>
+    
+
+   <div class="card">
+  <h3>Subjects & Reports</h3>
+
+  <!-- Local downloaded image -->
+  <img src="report.jpg" 
+       alt="Subjects and Reports Icon" 
+       style="width:150px; margin:30px auto; display:block; border-radius:10px;">
+
+  <p>Check subject-wise attendance and get detailed reports.</p>
+</div>
+    <div class="card">
+  <h3>Announcements</h3>
+
+  <!-- Image between heading and text -->
+  <img src="announcement.jpg" 
+       alt="Announcements Icon" 
+       style="width:120px; margin:30px auto; display:block; border-radius:10px;">
+
+  <p>Stay updated with class schedules, holidays & events.</p>
+</div>
+  </div>
+
+  <footer>
+    © 2025 Novament — Smart Attendance System
+  </footer>
+
+  <script>
+    // Animate Attendance Meter
+    let progress = 0;
+    const target = 88;
+    const meter = document.getElementById('attendanceMeter');
+    const value = document.getElementById('meterValue');
+
+    function animateMeter() {
+      if (progress <= target) {
+        meter.style.background = `conic-gradient(#00d4ff ${progress * 3.6}deg, rgba(255,255,255,0.1) 0deg)`;
+        value.textContent = `${progress}%`;
+        progress++;
+        requestAnimationFrame(animateMeter);
+      }
+    }
+    animateMeter();
+
+    // User dropdown toggle
+    const userBar = document.getElementById('userBar');
+    const dropdown = document.getElementById('userDropdown');
+    userBar.addEventListener('click', () => {
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Click outside to close dropdown
+    window.addEventListener('click', function(e) {
+      if (!userBar.contains(e.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
